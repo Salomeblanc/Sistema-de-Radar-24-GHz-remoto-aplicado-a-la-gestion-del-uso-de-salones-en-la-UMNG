@@ -146,7 +146,7 @@ Evidencias en [Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico](Documenta
 
 ## Videos
 
-- Explicación del sistema y prueba de alcance: _[enlace]_
+- Explicación del sistema y prueba de alcance: https://github.com/Salomeblanc/Sistema-de-Radar-24-GHz-remoto-aplicado-a-la-gestion-del-uso-de-salones-en-la-UMNG/releases/download/v1.0/VID_01_explicacion_sistema_y_prueba_de_alcance_2026-11-27.mp4 
 - Validación del alcance del enlace NRF24L01: _[enlace]_
 
 ## Documentación del proyecto
