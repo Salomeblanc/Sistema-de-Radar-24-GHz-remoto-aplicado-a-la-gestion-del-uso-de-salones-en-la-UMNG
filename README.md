@@ -33,7 +33,7 @@ Además, un **nodo de administración inalámbrico** (NRF24L01 a 2496 MHz) permi
 
 | Hardware | Software |
 |---|---|
-| ![Diagrama de bloques hardware](Documentacion_Proyecto_Radar_UMNG/02_Diagramas_Bloques/DIA_01_diagrama_bloques_hardware.png) | ![Diagrama de bloques software](Documentacion_Proyecto_Radar_UMNG/02_Diagramas_Bloques/DIA_02_diagrama_bloques_software.png) |
+| ![Diagrama de bloques hardware](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/02_Diagramas_Bloques/DIA_01_diagrama_bloques_hardware.png) | ![Diagrama de bloques software](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/02_Diagramas_Bloques/DIA_02_diagrama_bloques_software.png) |
 
 ```
  [Radar RD-03D]--UART--+                                    +--> [Flask: portal de reservas] <--HTTPS-- Cloudflare Tunnel <-- Usuario
@@ -55,13 +55,13 @@ Además, un **nodo de administración inalámbrico** (NRF24L01 a 2496 MHz) permi
 | OLED SSD1306 128×64 (×2) | Pantalla de estado | I²C por software: SDA GP14, SCL GP15 · 3,3 V |
 | Pulsadores (×2, nodo admin) | Navegar y seleccionar en el menú | GP16 y GP17 a GND (pull-up interno) |
 
-Esquemáticos en KiCad: [nodo del salón](Documentacion_Proyecto_Radar_UMNG/03_Esquematicos/ESQ_01_esquematico_nodo_salon.pdf) · [nodo de administración](Documentacion_Proyecto_Radar_UMNG/03_Esquematicos/ESQ_02_esquematico_nodo_administracion.pdf)
+Esquemáticos en KiCad: [nodo del salón](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/03_Esquematicos/ESQ_01_esquematico_nodo_salon.pdf) · [nodo de administración](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/03_Esquematicos/ESQ_02_esquematico_nodo_administracion.pdf)
 
 ## Tecnologías y protocolos
 
 MicroPython · UART · SPI · I²C · Wi-Fi IEEE 802.11n · TCP/IP · **MQTT 3.1.1** (Eclipse Mosquitto) · Python (Flask, Waitress, paho-mqtt, PyMySQL) · MariaDB · Grafana · Cloudflare Tunnel · NRF24L01 Enhanced ShockBurst (GFSK) · HMAC-SHA256.
 
-El detalle técnico, con referencias en formato IEEE, está en [Documentacion_Proyecto_Radar_UMNG/04_Tecnologias_Protocolos](Documentacion_Proyecto_Radar_UMNG/04_Tecnologias_Protocolos/TEC_01_tecnologias_protocolos_IEEE.pdf).
+El detalle técnico, con referencias en formato IEEE, está en [Documentacion_Proyecto_Radar_UMNG/04_Tecnologias_Protocolos](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/04_Tecnologias_Protocolos/TEC_01_tecnologias_protocolos_IEEE.pdf).
 
 ## Estructura del repositorio
 
@@ -94,7 +94,7 @@ El detalle técnico, con referencias en formato IEEE, está en [Documentacion_Pr
 
 ## Instalación rápida
 
-> La guía completa, paso a paso, está en el [manual de funcionamiento del software](Documentacion_Proyecto_Radar_UMNG/09_Manual_Funcionamiento/MAN_01_manual_funcionamiento_software.pdf).
+> La guía completa, paso a paso, está en el [manual de funcionamiento del software](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/09_Manual_Funcionamiento/MAN_01_manual_funcionamiento_software.pdf).
 
 **1. Configuración.** Por seguridad, los archivos con claves no están en el repositorio. Cree cada uno copiando su plantilla y llenando los valores:
 
@@ -142,12 +142,14 @@ Después se encienden la Pico del salón y la de administración.
 | Liberación automática | Reservas 13 y 14 liberadas con motivo `sin_llegada_rfid_10min` |
 | Acceso remoto | Reservas hechas desde celular con datos móviles (5G) a través del túnel |
 
-Evidencias en [Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico](Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico), [06_Espectro_Inalambrico](Documentacion_Proyecto_Radar_UMNG/06_Espectro_Inalambrico) y [08_Pruebas_Validacion](Documentacion_Proyecto_Radar_UMNG/08_Pruebas_Validacion).
+Evidencias en [Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico), [06_Espectro_Inalambrico](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/06_Espectro_Inalambrico) y [08_Pruebas_Validacion](Documentacion_Proyecto_Radar_UMNG%20%284%29/Documentacion_Proyecto_Radar_UMNG/08_Pruebas_Validacion).
 
 ## Videos
 
-- Explicación del sistema y prueba de alcance: https://github.com/Salomeblanc/Sistema-de-Radar-24-GHz-remoto-aplicado-a-la-gestion-del-uso-de-salones-en-la-UMNG/releases/download/v1.0/VID_01_explicacion_sistema_y_prueba_de_alcance_2026-11-27.mp4 
-- Validación del alcance del enlace NRF24L01: https://github.com/Salomeblanc/Sistema-de-Radar-24-GHz-remoto-aplicado-a-la-gestion-del-uso-de-salones-en-la-UMNG/releases/download/v1.0/VID_PRU_01_validacion_alcance_enlace_NRF24L01.mp4 
+Los videos están adjuntos en el [release v1.0](https://github.com/Salomeblanc/Sistema-de-Radar-24-GHz-remoto-aplicado-a-la-gestion-del-uso-de-salones-en-la-UMNG/releases/tag/v1.0) (se descargan para verlos):
+
+- [Explicación del sistema y prueba de alcance](https://github.com/Salomeblanc/Sistema-de-Radar-24-GHz-remoto-aplicado-a-la-gestion-del-uso-de-salones-en-la-UMNG/releases/download/v1.0/VID_01_explicacion_sistema_y_prueba_de_alcance_2026-11-27.mp4) (15 min)
+- [Validación del alcance del enlace NRF24L01](https://github.com/Salomeblanc/Sistema-de-Radar-24-GHz-remoto-aplicado-a-la-gestion-del-uso-de-salones-en-la-UMNG/releases/download/v1.0/VID_PRU_01_validacion_alcance_enlace_NRF24L01.mp4) (3,5 min)
 
 ## Documentación del proyecto
 
