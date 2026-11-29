@@ -33,7 +33,7 @@ Además, un **nodo de administración inalámbrico** (NRF24L01 a 2496 MHz) permi
 
 | Hardware | Software |
 |---|---|
-| ![Diagrama de bloques hardware](documentacion/02_Diagramas_Bloques/DIA_01_diagrama_bloques_hardware.png) | ![Diagrama de bloques software](documentacion/02_Diagramas_Bloques/DIA_02_diagrama_bloques_software.png) |
+| ![Diagrama de bloques hardware](Documentacion_Proyecto_Radar_UMNG/02_Diagramas_Bloques/DIA_01_diagrama_bloques_hardware.png) | ![Diagrama de bloques software](Documentacion_Proyecto_Radar_UMNG/02_Diagramas_Bloques/DIA_02_diagrama_bloques_software.png) |
 
 ```
  [Radar RD-03D]--UART--+                                    +--> [Flask: portal de reservas] <--HTTPS-- Cloudflare Tunnel <-- Usuario
@@ -55,29 +55,30 @@ Además, un **nodo de administración inalámbrico** (NRF24L01 a 2496 MHz) permi
 | OLED SSD1306 128×64 (×2) | Pantalla de estado | I²C por software: SDA GP14, SCL GP15 · 3,3 V |
 | Pulsadores (×2, nodo admin) | Navegar y seleccionar en el menú | GP16 y GP17 a GND (pull-up interno) |
 
-Esquemáticos en KiCad: [nodo del salón](documentacion/03_Esquematicos/ESQ_01_esquematico_nodo_salon.pdf) · [nodo de administración](documentacion/03_Esquematicos/ESQ_02_esquematico_nodo_administracion.pdf)
+Esquemáticos en KiCad: [nodo del salón](Documentacion_Proyecto_Radar_UMNG/03_Esquematicos/ESQ_01_esquematico_nodo_salon.pdf) · [nodo de administración](Documentacion_Proyecto_Radar_UMNG/03_Esquematicos/ESQ_02_esquematico_nodo_administracion.pdf)
 
 ## Tecnologías y protocolos
 
 MicroPython · UART · SPI · I²C · Wi-Fi IEEE 802.11n · TCP/IP · **MQTT 3.1.1** (Eclipse Mosquitto) · Python (Flask, Waitress, paho-mqtt, PyMySQL) · MariaDB · Grafana · Cloudflare Tunnel · NRF24L01 Enhanced ShockBurst (GFSK) · HMAC-SHA256.
 
-El detalle técnico, con referencias en formato IEEE, está en [documentacion/04_Tecnologias_Protocolos](documentacion/04_Tecnologias_Protocolos/TEC_01_tecnologias_protocolos_IEEE.pdf).
+El detalle técnico, con referencias en formato IEEE, está en [Documentacion_Proyecto_Radar_UMNG/04_Tecnologias_Protocolos](Documentacion_Proyecto_Radar_UMNG/04_Tecnologias_Protocolos/TEC_01_tecnologias_protocolos_IEEE.pdf).
 
 ## Estructura del repositorio
 
 ```
 .
 ├── README.md
-├── codigo/
-│   ├── pico_salon/          # Firmware del nodo del salón (radar, RFID, OLED, MQTT, NRF)
-│   ├── pico_admin/          # Firmware del nodo de administración (NRF, OLED, botones)
-│   ├── herramientas_rfid/   # Registro de carnés (UID) y asociación con códigos
-│   └── servidor_pc/
-│       ├── mosquitto.conf
-│       ├── puente_mqtt_mariadb.py
-│       ├── *.sql            # Creación de la base de datos y consultas de Grafana
-│       └── web_reservas/    # Portal Flask, supervisor de reservas y agente admin
-└── documentacion/
+├── UMNG_Reservas_Remotas_Corregido/      # CÓDIGO
+│   └── radar/
+│       ├── pico_salon/          # Firmware del nodo del salón (radar, RFID, OLED, MQTT, NRF)
+│       ├── pico_admin/          # Firmware del nodo de administración (NRF, OLED, botones)
+│       ├── Herramientas_rfid/   # Registro de carnés (UID) y asociación con códigos
+│       └── servidor_pc/
+│           ├── mosquitto.conf
+│           ├── puente_mqtt_mariadb.py
+│           ├── *.sql            # Creación de la base de datos y consultas de Grafana
+│           └── web_reservas/    # Portal Flask, supervisor de reservas y agente admin
+└── Documentacion_Proyecto_Radar_UMNG/    # DOCUMENTACIÓN
     ├── 01_Design_Thinking/
     ├── 02_Diagramas_Bloques/
     ├── 03_Esquematicos/
@@ -93,32 +94,32 @@ El detalle técnico, con referencias en formato IEEE, está en [documentacion/04
 
 ## Instalación rápida
 
-> La guía completa, paso a paso, está en el [manual de funcionamiento del software](documentacion/09_Manual_Funcionamiento/MAN_01_manual_funcionamiento_software.pdf).
+> La guía completa, paso a paso, está en el [manual de funcionamiento del software](Documentacion_Proyecto_Radar_UMNG/09_Manual_Funcionamiento/MAN_01_manual_funcionamiento_software.pdf).
 
 **1. Configuración.** Por seguridad, los archivos con claves no están en el repositorio. Cree cada uno copiando su plantilla y llenando los valores:
 
 | Plantilla | Copiar como | Ubicación |
 |---|---|---|
-| `config_pc_ejemplo.py` | `config_pc.py` | `codigo/servidor_pc/web_reservas/` |
-| `config_pico_ejemplo.py` | `config_pico.py` | `codigo/pico_salon/` |
+| `config_pc_ejemplo.py` | `config_pc.py` | `UMNG_Reservas_Remotas_Corregido/radar/servidor_pc/web_reservas/` |
+| `config_pico_ejemplo.py` | `config_pico.py` | `UMNG_Reservas_Remotas_Corregido/radar/pico_salon/` |
 | `config_admin_nrf_ejemplo.py` | `config_admin_nrf.py` | **El mismo archivo** en `pico_salon/`, `pico_admin/` y `servidor_pc/web_reservas/` |
 
-El archivo `estudiantes.json` (UID y códigos de los carnés) se genera con `herramientas_rfid/registro_rfid.py` y `asociar_codigos.py`.
+El archivo `estudiantes.json` (UID y códigos de los carnés) se genera con `Herramientas_rfid/registro_rfid.py` y `asociar_codigos.py`.
 
 **2. PC (Windows).**
 
 ```bash
-py -m pip install -r codigo/servidor_pc/web_reservas/requirements_pc.txt
-mysql -u root -p < codigo/servidor_pc/base_datos.sql
+py -m pip install -r UMNG_Reservas_Remotas_Corregido/radar/servidor_pc/web_reservas/requirements_pc.txt
+mysql -u root -p < UMNG_Reservas_Remotas_Corregido/radar/servidor_pc/base_datos.sql
 # luego: migracion_reservas_control.sql, migracion_supervision.sql, horario_simulado.sql, migracion_admin.sql
 ```
 
-**3. Picos.** Con Thonny, copiar a cada Pico todos los archivos de `codigo/pico_salon` o `codigo/pico_admin`.
+**3. Picos.** Con Thonny, copiar a cada Pico todos los archivos de `UMNG_Reservas_Remotas_Corregido/radar/pico_salon` o `UMNG_Reservas_Remotas_Corregido/radar/pico_admin`.
 
 **4. Puesta en marcha** (una ventana de CMD para cada uno, en este orden):
 
 ```bash
-mosquitto -c "codigo/servidor_pc/mosquitto.conf" -v        # 1. Broker MQTT
+mosquitto -c "UMNG_Reservas_Remotas_Corregido/radar/servidor_pc/mosquitto.conf" -v        # 1. Broker MQTT
 py -u servidor_web.py                                      # 2. Portal web   (en web_reservas)
 py puente_mqtt_mariadb.py                                  # 3. Puente → MariaDB (en servidor_pc)
 py admin_control_pc.py                                     # 4. Agente admin (en web_reservas)
@@ -141,7 +142,7 @@ Después se encienden la Pico del salón y la de administración.
 | Liberación automática | Reservas 13 y 14 liberadas con motivo `sin_llegada_rfid_10min` |
 | Acceso remoto | Reservas hechas desde celular con datos móviles (5G) a través del túnel |
 
-Evidencias en [documentacion/05_Analizador_Logico](documentacion/05_Analizador_Logico), [06_Espectro_Inalambrico](documentacion/06_Espectro_Inalambrico) y [08_Pruebas_Validacion](documentacion/08_Pruebas_Validacion).
+Evidencias en [Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico](Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico), [06_Espectro_Inalambrico](Documentacion_Proyecto_Radar_UMNG/06_Espectro_Inalambrico) y [08_Pruebas_Validacion](Documentacion_Proyecto_Radar_UMNG/08_Pruebas_Validacion).
 
 ## Videos
 
@@ -152,17 +153,17 @@ Evidencias en [documentacion/05_Analizador_Logico](documentacion/05_Analizador_L
 
 | # | Entregable | Ubicación |
 |---|---|---|
-| 1 | Design Thinking | `documentacion/01_Design_Thinking` |
-| 2 | Diagramas de bloques (hardware y software) | `documentacion/02_Diagramas_Bloques` |
-| 3 | Esquemáticos (KiCad) | `documentacion/03_Esquematicos` |
-| 4 | Tecnologías y protocolos (formato IEEE) | `documentacion/04_Tecnologias_Protocolos` |
-| 5 y 7 | Analizador lógico, con archivos fuente | `documentacion/05_Analizador_Logico` |
-| 6 y 7 | Espectro inalámbrico, con archivos fuente | `documentacion/06_Espectro_Inalambrico` |
-| 8 | Pruebas de funcionamiento y validación del alcance | `documentacion/08_Pruebas_Validacion` |
-| 9 | Manuales de hardware y software | `documentacion/09_Manual_Funcionamiento` |
-| 10 | Análisis técnico y conclusiones | `documentacion/10_Analisis_Conclusiones` |
-| 11 | Tabla de roles | `documentacion/11_Tabla_Roles` |
-| 12 | Fotos y videos | `documentacion/12_Anexo_Fotos_Videos` |
+| 1 | Design Thinking | `Documentacion_Proyecto_Radar_UMNG/01_Design_Thinking` |
+| 2 | Diagramas de bloques (hardware y software) | `Documentacion_Proyecto_Radar_UMNG/02_Diagramas_Bloques` |
+| 3 | Esquemáticos (KiCad) | `Documentacion_Proyecto_Radar_UMNG/03_Esquematicos` |
+| 4 | Tecnologías y protocolos (formato IEEE) | `Documentacion_Proyecto_Radar_UMNG/04_Tecnologias_Protocolos` |
+| 5 y 7 | Analizador lógico, con archivos fuente | `Documentacion_Proyecto_Radar_UMNG/05_Analizador_Logico` |
+| 6 y 7 | Espectro inalámbrico, con archivos fuente | `Documentacion_Proyecto_Radar_UMNG/06_Espectro_Inalambrico` |
+| 8 | Pruebas de funcionamiento y validación del alcance | `Documentacion_Proyecto_Radar_UMNG/08_Pruebas_Validacion` |
+| 9 | Manuales de hardware y software | `Documentacion_Proyecto_Radar_UMNG/09_Manual_Funcionamiento` |
+| 10 | Análisis técnico y conclusiones | `Documentacion_Proyecto_Radar_UMNG/10_Analisis_Conclusiones` |
+| 11 | Tabla de roles | `Documentacion_Proyecto_Radar_UMNG/11_Tabla_Roles` |
+| 12 | Fotos y videos | `Documentacion_Proyecto_Radar_UMNG/12_Anexo_Fotos_Videos` |
 
 ## Roles del equipo
 
